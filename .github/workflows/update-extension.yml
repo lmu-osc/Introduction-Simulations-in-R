@@ -30,3 +30,5 @@ jobs:
       - uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "Update tutorial-template extension (GHA)"
+          # Attribute commits to the GitHub Actions bot instead of whoever triggered the run
+          commit_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
