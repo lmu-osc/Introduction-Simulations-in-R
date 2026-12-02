@@ -1,4 +1,5 @@
-# minimal brand.yml enabling dark mode
+# LMU Open Science Center brand: palette, logos, and typography for the
+# osc-brand-html and osc-brand-revealjs formats.
 
 meta:
   name:
@@ -13,8 +14,8 @@ meta:
   founded: 2019
   author: Pat Callahan
 
-# replace with your brand colors, logos, and typography!
 color:
+  # Official LMU palette; the -grey/-gray spellings are aliases so either can be used.
   palette:
     lmu-green: "#00883A"
     lmu-black: "#232323"
@@ -62,16 +63,16 @@ color:
 logo:
   images:
     icon:
-      path: lmu-osc-favicon.jpg
+      path: assets/lmu-osc-favicon.jpg
       alt: "LMU Open Science Center open book icon"
     default:
-      path: lmu-osc-logo.svg
+      path: assets/lmu-osc-logo.svg
       alt: "LMU Open Science Center logo"
     dark:
-      path: lmu-osc-logo-dark.svg
+      path: assets/lmu-osc-logo-dark.svg
       alt: "LMU Open Science Center logo"
     large:
-      path: lmu-osc-logo-large.jpg
+      path: assets/lmu-osc-logo-large.jpg
       alt: "LMU Open Science Center logo, large"
   small: icon
   medium:
@@ -81,40 +82,46 @@ logo:
     light: large
     dark: large
 
-# https://www.lmu.de/de/die-lmu/struktur/zentrale-universitaetsverwaltung/presse-und-kommunikation-puk/lmu-brand-guide/designgrundsaetze/schrift/
-# Compatil is the official font, but license limited. Online content should use Roboto, and other software e.g. presentations use Arial
+# Fonts: https://www.lmu.de/de/die-lmu/struktur/zentrale-universitaetsverwaltung/presse-und-kommunikation-puk/lmu-brand-guide/designgrundsaetze/schrift/
+# Compatil is the official LMU font but license limited: online content uses Roboto,
+# other software (e.g. presentations) Arial. Sizes must be rem, not px -- px triggers a
+# Sass unit conflict when the html format compiles the theme.
 typography:
   fonts:
+    # Google rather than Bunny (Quarto's default for HTML) so the same
+    # declarations also serve Typst/PDF output, which ignores bunny.
     - family: Roboto
       source: google
+      weight: [100, 200, 300, 400, 500, 600, 700, 800, 900]
+      style: [normal, italic]
     - family: Arial
       source: system
     - family: Fira Code
       source: google
+      weight: [300, 400, 500, 600, 700]
+      style: normal
   base:
     family: "Roboto, Arial, sans-serif"
-    # size: 1.1rem
-    # line-height: 1.65
-    # weight:
-    # style:
+    # Size left unset: Quarto HTML already sets the root to 17px, so body text is 17px
+    # and Bootstrap's fixed-rem heading scale keeps its proportions. Setting base.size
+    # also overrides RevealJS's $presentation-font-size-root, shrinking slide text.
+    line-height: 1.65 # quarto default is 1.5
+    weight: 400
   headings:
     family: "Roboto, Arial, sans-serif"
+    weight: 600
+    line-height: 1.2
     color: secondary
   monospace:
-    family: "Fira Code"
-    # size:
-    # weight:
+    # Explicit fallbacks: without them the stacks resolve to a bare family name
+    # (--bs-font-monospace / --r-code-font) and lose the fallback entirely.
+    family: "Fira Code, SFMono-Regular, Menlo, Consolas, monospace"
   monospace-inline:
-    family: "Fira Code"
-    # color:
-    # background-color:
+    color: danger
   monospace-block:
-    family: "Fira Code"
-    # line-height:
-    # color:
+    line-height: 1.45 # default has confusing inheritance rules, so set explicitly
+  link:
+    color: success
+    decoration: underline
+    # weight:
     # background-color:
-  # link:
-  #   weight:
-  #   color:
-  #   background-color:
-  #   decoration:
